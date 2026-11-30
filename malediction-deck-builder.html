@@ -2114,6 +2114,7 @@ input:focus-visible,
   gap: 6px;
   margin-top: 9px;
 }
+.export-actions .wide { grid-column: 1 / -1; }
 
 .export-formatted-preview {
   max-height: 40vh;
@@ -3549,6 +3550,7 @@ input:focus-visible,
         <div class="export-actions">
           <button type="button" class="btn btn-primary btn-small" data-export-card-print>Print / Save PDF</button>
           <button type="button" class="btn btn-ghost btn-small" data-export-card-download>Download .html</button>
+          <button type="button" class="btn btn-ghost btn-small wide" data-export-card-collect>Add deck to collection</button>
         </div>
       </div>
 
@@ -4463,6 +4465,32 @@ ${buildCardSheetPagesHTML(true)}
     $$('[data-export-card-print], [data-export-card-download]', $('#exportSheet')).forEach(button => {
       button.disabled = stats.missing === 0;
     });
+    const collect = $('[data-export-card-collect]', $('#exportSheet'));
+    if (collect) collect.disabled = stats.deckCopies === 0 || stats.missing === 0;
+  }
+
+  function addDeckToCollection() {
+    const items = deckPrintItems();
+    if (!items.length) {
+      toast('Add cards to your deck first.');
+      return;
+    }
+    let added = 0;
+    items.forEach(({ card, quantity }) => {
+      const current = printedCollection[card.id] || 0;
+      if (quantity <= current) return;
+      printedCollection[card.id] = Math.min(99, quantity);
+      added += printedCollection[card.id] - current;
+    });
+    if (!added) {
+      toast('Every card in this deck is already in your collection.');
+      return;
+    }
+    persistCollection();
+    renderCollectionSummary();
+    renderCollectionList();
+    renderCardSheetPreview();
+    toast(`Added ${added} ${added === 1 ? 'copy' : 'copies'} from this deck to your collection.`);
   }
 
   function downloadCardSheet() {
@@ -6126,6 +6154,10 @@ ${buildFormattedDeckBodyHTML()}
         downloadCardSheet();
         return;
       }
+      if (event.target.closest('[data-export-card-collect]')) {
+        addDeckToCollection();
+        return;
+      }
       const increment = event.target.closest('[data-collection-inc]');
       if (increment) {
         adjustCollection(increment.dataset.collectionInc, 1);
@@ -6395,7 +6427,8 @@ ${buildFormattedDeckBodyHTML()}
     setCollectionCount,
     deckPrintItems,
     cardSheetStats,
-    buildCardSheetDocument
+    buildCardSheetDocument,
+    addDeckToCollection
   };
 
   init();

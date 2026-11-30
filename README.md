@@ -16,8 +16,9 @@ server or internet connection.
   formatted sheet (`.html` / Print to PDF).
 - Print sheets: nine card images per A4 page at 63 × 88 mm, ready to cut.
 - Printed collection tracker: mark how many copies of each card you already have,
-  and card sheet exports only include the copies you still need to print. The
-  collection is stored locally in the browser.
+  and card sheet exports only include the copies you still need to print. **Add
+  deck to collection** marks every card in the current deck as printed in one tap.
+  The collection is stored locally in the browser.
 
 ## Play tab
 

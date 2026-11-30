@@ -2055,7 +2055,7 @@ input:focus-visible,
 
 .export-switch {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
   padding: 3px;
   border: 1px solid var(--border);
@@ -2065,7 +2065,7 @@ input:focus-visible,
 
 .export-tab {
   min-height: 32px;
-  padding: 0 8px;
+  padding: 0 5px;
   border: 1px solid transparent;
   border-radius: 7px;
   background: transparent;
@@ -2131,6 +2131,207 @@ input:focus-visible,
   color: var(--muted);
   font-size: 10.5px;
   line-height: 1.5;
+  text-align: center;
+}
+
+.card-sheet-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.cs-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 8.5px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+}
+.cs-stat strong {
+  color: var(--text);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.cs-stat.ok { border-color: rgba(95, 181, 111, 0.4); color: #a8d3af; }
+
+.export-card-preview {
+  max-height: 46vh;
+  max-height: 46dvh;
+  overflow: auto;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #15181d;
+  overscroll-behavior: contain;
+}
+.export-card-preview .cs-page {
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 1.1905%;
+  padding: 6.6667% 3.8095%;
+  margin: 0 auto 10px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+.export-card-preview .cs-page:last-child { margin-bottom: 0; }
+.export-card-preview .cs-card {
+  overflow: hidden;
+  background: #0a0c10;
+}
+.export-card-preview .cs-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.export-card-preview .cs-slot { background: transparent; }
+
+.collection-toolbar {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+.collection-search {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #0a0d12;
+  color: var(--text);
+  font-size: 11px;
+}
+.collection-search:focus {
+  outline: none;
+  border-color: rgba(95, 181, 111, 0.55);
+  box-shadow: 0 0 0 2px rgba(95, 181, 111, 0.12);
+}
+.collection-toolbar .btn { flex: 0 0 auto; }
+
+.collection-summary {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+.collection-summary strong { color: var(--text); }
+
+.collection-list {
+  max-height: 46vh;
+  max-height: 46dvh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #0a0d12;
+  overscroll-behavior: contain;
+}
+.collection-row {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.collection-row:last-child { border-bottom: 0; }
+.collection-row.owned { background: rgba(95, 181, 111, 0.055); }
+.collection-thumb {
+  width: 38px;
+  height: 53px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #05070a;
+}
+.collection-info { min-width: 0; }
+.collection-name {
+  overflow: hidden;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.collection-meta {
+  overflow: hidden;
+  margin-top: 2px;
+  color: var(--muted-2);
+  font-size: 8.5px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.collection-need {
+  margin-left: 6px;
+  padding: 1px 5px;
+  border: 1px solid rgba(224, 122, 74, 0.45);
+  border-radius: 999px;
+  color: #e6a07d;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.collection-need.ok {
+  border-color: rgba(95, 181, 111, 0.4);
+  color: #a8d3af;
+}
+.collection-stepper {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.collection-step {
+  width: 27px;
+  height: 27px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--panel-2);
+  color: var(--muted);
+}
+.collection-step:hover { border-color: var(--border-strong); color: var(--text); }
+.collection-step:disabled { opacity: 0.35; }
+.collection-step .icon { width: 12px; height: 12px; }
+.collection-count {
+  width: 35px;
+  height: 27px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #070a0e;
+  color: var(--text);
+  font-size: 10.5px;
+  font-weight: 750;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.collection-count::-webkit-outer-spin-button,
+.collection-count::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.collection-count:focus {
+  outline: none;
+  border-color: rgba(95, 181, 111, 0.55);
+}
+.collection-empty {
+  padding: 20px 14px;
+  color: var(--muted);
+  font-size: 10.5px;
   text-align: center;
 }
 
@@ -3309,7 +3510,7 @@ input:focus-visible,
     <div class="sheet-head">
       <div>
         <h2 id="exportSheetTitle">Export deck</h2>
-        <p>Copy the list or save a formatted sheet.</p>
+        <p>Copy the list, save a sheet, or track printed cards.</p>
       </div>
       <button class="icon-btn" type="button" data-close="exportSheet" aria-label="Close">
         <span data-icon="close" aria-hidden="true"></span>
@@ -3317,8 +3518,10 @@ input:focus-visible,
     </div>
     <div class="sheet-body">
       <div class="export-switch" role="tablist" aria-label="Export format">
-        <button type="button" class="export-tab active" role="tab" aria-selected="true" data-export-view="simple">Simple list</button>
-        <button type="button" class="export-tab" role="tab" aria-selected="false" data-export-view="formatted">Formatted list</button>
+        <button type="button" class="export-tab active" role="tab" aria-selected="true" data-export-view="simple">Simple</button>
+        <button type="button" class="export-tab" role="tab" aria-selected="false" data-export-view="formatted">Formatted</button>
+        <button type="button" class="export-tab" role="tab" aria-selected="false" data-export-view="cards">Cards</button>
+        <button type="button" class="export-tab" role="tab" aria-selected="false" data-export-view="collection">Collection</button>
       </div>
 
       <div class="export-panel" data-export-panel="simple">
@@ -3337,6 +3540,26 @@ input:focus-visible,
           <button type="button" class="btn btn-primary btn-small" data-export-print>Print / Save PDF</button>
           <button type="button" class="btn btn-ghost btn-small" data-export-download="formatted">Download .html</button>
         </div>
+      </div>
+
+      <div class="export-panel" data-export-panel="cards" hidden>
+        <p class="export-desc">Nine cards per A4 page at 63 × 88 mm. Copies already tracked in your collection are left out automatically.</p>
+        <div class="card-sheet-summary" id="exportCardsSummary"></div>
+        <div class="export-card-preview" id="exportCardsPreview"></div>
+        <div class="export-actions">
+          <button type="button" class="btn btn-primary btn-small" data-export-card-print>Print / Save PDF</button>
+          <button type="button" class="btn btn-ghost btn-small" data-export-card-download>Download .html</button>
+        </div>
+      </div>
+
+      <div class="export-panel" data-export-panel="collection" hidden>
+        <p class="export-desc">Mark the copies you have already printed. Card sheet exports subtract these copies from the current deck.</p>
+        <div class="collection-toolbar">
+          <input class="collection-search" id="collectionSearch" type="search" placeholder="Search all cards" autocomplete="off" spellcheck="false">
+          <button type="button" class="btn btn-ghost btn-small" data-collection-clear>Clear</button>
+        </div>
+        <div class="collection-summary" id="collectionSummary"></div>
+        <div class="collection-list" id="collectionList"></div>
       </div>
     </div>
   </div>
@@ -3458,6 +3681,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const DEFAULT_FILTERS = { search: '', type: 'all', rank: 'all', faction: 'all', showLocked: false, sort: 'name' };
   const STORAGE_KEY = 'malediction-deck-builder-v1';
   const SAVES_KEY = 'malediction-deck-builder-saves-v1';
+  const COLLECTION_KEY = 'malediction-printed-collection-v1';
 
   const CARD_BY_ID = Object.fromEntries(CARDS.map(card => [card.id, card]));
   const SEEKERS = CARDS.filter(card => card.type === 'Seeker');
@@ -3500,6 +3724,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   };
 
   const savedDecks = [];
+  const printedCollection = {};
   let detailNavDirection = 0;
 
   let lazyObserver = null;
@@ -3951,6 +4176,335 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     @page { size: A4; margin: 12mm; }
   `;
 
+  const CARD_SHEET_CSS = `
+    html, body { margin: 0; padding: 0; background: #25282e; }
+    body {
+      padding-bottom: 22px;
+      color: #1d1914;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    .cs-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      background: rgba(37, 40, 46, 0.96);
+      color: #e8e3d8;
+      backdrop-filter: blur(8px);
+    }
+    .cs-toolbar span {
+      margin-right: auto;
+      padding-left: 4px;
+      font-size: 11px;
+      font-weight: 650;
+    }
+    .cs-toolbar button {
+      min-height: 34px;
+      padding: 0 13px;
+      border: 1px solid #555b66;
+      border-radius: 8px;
+      background: #31353d;
+      color: #f4f0e7;
+      font: 700 11px/1 "Segoe UI", system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .cs-toolbar button:hover { background: #3b4049; }
+    .cs-page {
+      box-sizing: border-box;
+      width: 210mm;
+      height: 297mm;
+      display: grid;
+      grid-template-columns: repeat(3, 63mm);
+      grid-template-rows: repeat(3, 88mm);
+      gap: 2.5mm;
+      padding: 14mm 8mm;
+      margin: 14px auto;
+      background: #fff;
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.35);
+      break-after: page;
+      page-break-after: always;
+    }
+    .cs-page:last-child { break-after: auto; page-break-after: auto; }
+    .cs-card {
+      width: 63mm;
+      height: 88mm;
+      overflow: hidden;
+      background: #111;
+    }
+    .cs-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cs-slot { background: transparent; }
+    @media print {
+      html, body { background: #fff; padding: 0; }
+      .cs-toolbar { display: none; }
+      .cs-page { margin: 0; box-shadow: none; }
+    }
+    @page { size: A4; margin: 0; }
+  `;
+
+  let collectionQuery = '';
+
+  function loadCollection() {
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(COLLECTION_KEY) || 'null');
+    } catch (error) {
+      saved = null;
+    }
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return;
+    Object.entries(saved).forEach(([id, raw]) => {
+      if (!CARD_BY_ID[id]) return;
+      const count = Math.max(0, Math.min(99, Math.floor(Number(raw) || 0)));
+      if (count > 0) printedCollection[id] = count;
+    });
+  }
+
+  function persistCollection() {
+    try {
+      localStorage.setItem(COLLECTION_KEY, JSON.stringify(printedCollection));
+    } catch (error) {
+      toast('Could not save your collection in this browser.');
+    }
+  }
+
+  function collectionCopies() {
+    return Object.values(printedCollection).reduce((total, count) => total + (Number(count) || 0), 0);
+  }
+
+  function collectionCardCount() {
+    return Object.keys(printedCollection).length;
+  }
+
+  function setCollectionCount(cardId, value) {
+    if (!CARD_BY_ID[cardId]) return;
+    const count = Math.max(0, Math.min(99, Math.floor(Number(value) || 0)));
+    if (count > 0) printedCollection[cardId] = count;
+    else delete printedCollection[cardId];
+    persistCollection();
+    renderCollectionSummary();
+    renderCollectionList();
+    renderCardSheetPreview();
+  }
+
+  function adjustCollection(cardId, delta) {
+    const current = printedCollection[cardId] || 0;
+    setCollectionCount(cardId, current + delta);
+  }
+
+  function renderCollectionSummary() {
+    const summary = $('#collectionSummary');
+    if (!summary) return;
+    const cards = collectionCardCount();
+    const copies = collectionCopies();
+    summary.innerHTML = cards
+      ? `<strong>${cards}</strong> ${cards === 1 ? 'card' : 'cards'} tracked · <strong>${copies}</strong> printed ${copies === 1 ? 'copy' : 'copies'}`
+      : 'No printed cards tracked yet. Use + to add copies.';
+  }
+
+  function collectionRowHTML(card, needMap) {
+    const count = printedCollection[card.id] || 0;
+    const meta = [card.type, card.rank, factionShort(card.factions)].filter(Boolean).join(' · ');
+    const inDeck = needMap ? needMap.get(card.id) : null;
+    const need = inDeck
+      ? `<span class="collection-need${inDeck.missing ? '' : ' ok'}">${inDeck.missing ? `Need ${inDeck.missing} of ${inDeck.quantity}` : `All ${inDeck.quantity} printed`}</span>`
+      : '';
+    return `<div class="collection-row ${count > 0 ? 'owned' : ''}" data-collection-id="${esc(card.id)}">
+      <img class="collection-thumb" src="${esc(imgSrc(card))}" alt="" loading="lazy">
+      <div class="collection-info">
+        <div class="collection-name">${esc(card.name)}</div>
+        <div class="collection-meta">${esc(meta)}${need}</div>
+      </div>
+      <div class="collection-stepper">
+        <button type="button" class="collection-step" data-collection-dec="${esc(card.id)}" aria-label="Remove one printed copy of ${esc(card.name)}" ${count <= 0 ? 'disabled' : ''}>${ICONS.minus}</button>
+        <input class="collection-count" data-collection-input="${esc(card.id)}" type="number" min="0" max="99" step="1" inputmode="numeric" value="${count}" aria-label="Printed copies of ${esc(card.name)}">
+        <button type="button" class="collection-step" data-collection-inc="${esc(card.id)}" aria-label="Add one printed copy of ${esc(card.name)}" ${count >= 99 ? 'disabled' : ''}>${ICONS.plus}</button>
+      </div>
+    </div>`;
+  }
+
+  function renderCollectionList() {
+    const list = $('#collectionList');
+    if (!list) return;
+    const scrollTop = list.scrollTop;
+    const terms = collectionQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const needMap = new Map(deckPrintItems().map(item => [item.card.id, item]));
+    const cards = CARDS
+      .filter(card => !terms.length || terms.every(term => (card.searchText || '').includes(term)))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    list.innerHTML = cards.length
+      ? cards.map(card => collectionRowHTML(card, needMap)).join('')
+      : '<div class="collection-empty">No cards match that search.</div>';
+    list.scrollTop = scrollTop;
+  }
+
+  function deckPrintItems() {
+    const order = [];
+    const totals = new Map();
+    const add = (card, quantity) => {
+      const count = Math.max(0, Number(quantity) || 0);
+      if (!card || count <= 0) return;
+      if (!totals.has(card.id)) {
+        totals.set(card.id, 0);
+        order.push(card.id);
+      }
+      totals.set(card.id, totals.get(card.id) + count);
+    };
+
+    add(getSeeker(), 1);
+    add(getLegacy(), 1);
+    add(getTerrain(), 1);
+    buildExportGroups(state.main).forEach(group => {
+      group.items.forEach(({ card, quantity }) => add(card, quantity));
+    });
+    buildExportGroups(state.side).forEach(group => {
+      group.items.forEach(({ card, quantity }) => add(card, quantity));
+    });
+
+    return order.map(id => {
+      const card = CARD_BY_ID[id];
+      const quantity = totals.get(id) || 0;
+      const owned = Math.min(quantity, printedCollection[id] || 0);
+      return { card, quantity, owned, missing: Math.max(0, quantity - owned) };
+    });
+  }
+
+  function cardSheetStats() {
+    const items = deckPrintItems();
+    const deckCopies = items.reduce((total, item) => total + item.quantity, 0);
+    const tracked = items.reduce((total, item) => total + item.owned, 0);
+    const missing = items.reduce((total, item) => total + item.missing, 0);
+    return {
+      items,
+      deckCopies,
+      tracked,
+      missing,
+      pages: Math.ceil(missing / 9)
+    };
+  }
+
+  function missingDeckCards() {
+    const cards = [];
+    deckPrintItems().forEach(({ card, missing }) => {
+      for (let index = 0; index < missing; index += 1) cards.push(card);
+    });
+    return cards;
+  }
+
+  function cardSheetImage(card, embedded) {
+    return embedded ? (card.thumb || imgSrc(card)) : imgSrc(card);
+  }
+
+  function buildCardSheetPagesHTML(embedded = false) {
+    const cards = missingDeckCards();
+    const pages = [];
+    for (let start = 0; start < cards.length; start += 9) {
+      const pageCards = cards.slice(start, start + 9);
+      const slots = [];
+      for (let index = 0; index < 9; index += 1) {
+        const card = pageCards[index];
+        slots.push(card
+          ? `<div class="cs-card"><img src="${esc(cardSheetImage(card, embedded))}" alt="${esc(card.name)}"></div>`
+          : '<div class="cs-slot"></div>');
+      }
+      pages.push(`<section class="cs-page">${slots.join('')}</section>`);
+    }
+    return pages.join('');
+  }
+
+  function buildCardSheetDocument() {
+    const seeker = getSeeker();
+    const stats = cardSheetStats();
+    const title = `${seeker ? seeker.name : 'Untitled deck'} — Malediction card sheets`;
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<style>${CARD_SHEET_CSS}</style>
+</head>
+<body>
+<div class="cs-toolbar">
+  <span>${esc(seeker ? seeker.name : 'Malediction deck')} · ${stats.missing} ${stats.missing === 1 ? 'card' : 'cards'} to print</span>
+  <button type="button" onclick="window.print()">Print / Save PDF</button>
+  <button type="button" onclick="window.close()">Close</button>
+</div>
+${buildCardSheetPagesHTML(true)}
+</body>
+</html>`;
+  }
+
+  function renderCardSheetPreview() {
+    const summary = $('#exportCardsSummary');
+    const preview = $('#exportCardsPreview');
+    const stats = cardSheetStats();
+    if (summary) {
+      summary.innerHTML = stats.deckCopies
+        ? `<span class="cs-stat">Deck <strong>${stats.deckCopies}</strong></span>
+           <span class="cs-stat ok">Collection <strong>${stats.tracked}</strong></span>
+           <span class="cs-stat">To print <strong>${stats.missing}</strong></span>
+           <span class="cs-stat">Pages <strong>${stats.pages}</strong></span>`
+        : '<span class="cs-stat">No deck cards yet</span>';
+    }
+    if (preview) {
+      preview.innerHTML = stats.missing
+        ? buildCardSheetPagesHTML(false)
+        : `<div class="export-empty">${stats.deckCopies ? 'Everything in this deck is already tracked in your collection.' : 'Add cards to your deck to build a card sheet.'}</div>`;
+    }
+    $$('[data-export-card-print], [data-export-card-download]', $('#exportSheet')).forEach(button => {
+      button.disabled = stats.missing === 0;
+    });
+  }
+
+  function downloadCardSheet() {
+    const stats = cardSheetStats();
+    if (!stats.missing) {
+      toast('No cards left to print.');
+      return;
+    }
+    downloadTextFile(
+      `${exportFileStem()}-cards.html`,
+      buildCardSheetDocument(),
+      'text/html;charset=utf-8'
+    );
+    toast('Card sheet downloaded.');
+  }
+
+  function printCardSheets() {
+    const stats = cardSheetStats();
+    if (!stats.missing) {
+      toast('No cards left to print.');
+      return;
+    }
+    const html = buildCardSheetDocument();
+    const printWindow = window.open('', '_blank');
+    if (!printWindow) {
+      downloadTextFile(`${exportFileStem()}-cards.html`, html, 'text/html;charset=utf-8');
+      toast('Pop-up blocked. The card sheet was downloaded instead.');
+      return;
+    }
+    printWindow.document.open();
+    printWindow.document.write(html);
+    printWindow.document.close();
+    printWindow.focus();
+    setTimeout(() => {
+      try {
+        if (!printWindow.closed) printWindow.print();
+      } catch (error) {
+        // The sheet remains open with its own Print button if auto-print is blocked.
+      }
+    }, 450);
+  }
+
   function buildExportGroups(zone) {
     const grouped = new Map(EXPORT_TYPE_ORDER.map(key => [key, []]));
     Object.keys(zone || {}).forEach(id => {
@@ -4158,7 +4712,8 @@ ${buildFormattedDeckBodyHTML()}
   }
 
   function setExportView(view) {
-    const next = view === 'formatted' ? 'formatted' : 'simple';
+    const views = ['simple', 'formatted', 'cards', 'collection'];
+    const next = views.includes(view) ? view : 'simple';
     $$('[data-export-view]', $('#exportSheet')).forEach(button => {
       const active = button.dataset.exportView === next;
       button.classList.toggle('active', active);
@@ -4183,6 +4738,9 @@ ${buildFormattedDeckBodyHTML()}
     $$('[data-export-copy], [data-export-download], [data-export-print]', $('#exportSheet')).forEach(button => {
       button.disabled = !hasContent;
     });
+    renderCardSheetPreview();
+    renderCollectionSummary();
+    renderCollectionList();
   }
 
   function openExportSheet() {
@@ -5556,7 +6114,60 @@ ${buildFormattedDeckBodyHTML()}
       const print = event.target.closest('[data-export-print]');
       if (print) {
         printFormattedDeck();
+        return;
       }
+      const cardPrint = event.target.closest('[data-export-card-print]');
+      if (cardPrint) {
+        printCardSheets();
+        return;
+      }
+      const cardDownload = event.target.closest('[data-export-card-download]');
+      if (cardDownload) {
+        downloadCardSheet();
+        return;
+      }
+      const increment = event.target.closest('[data-collection-inc]');
+      if (increment) {
+        adjustCollection(increment.dataset.collectionInc, 1);
+        return;
+      }
+      const decrement = event.target.closest('[data-collection-dec]');
+      if (decrement) {
+        adjustCollection(decrement.dataset.collectionDec, -1);
+        return;
+      }
+      if (event.target.closest('[data-collection-clear]')) {
+        if (!collectionCardCount()) {
+          toast('Your collection is already empty.');
+          return;
+        }
+        showConfirm({
+          title: 'Clear printed collection?',
+          message: 'This removes every tracked printed copy. Export card sheets will include the whole deck again.',
+          confirmLabel: 'Clear collection',
+          danger: true,
+          onConfirm: () => {
+            Object.keys(printedCollection).forEach(id => delete printedCollection[id]);
+            persistCollection();
+            renderCollectionSummary();
+            renderCollectionList();
+            renderCardSheetPreview();
+            toast('Printed collection cleared.');
+          }
+        });
+      }
+    });
+
+    $('#exportSheet').addEventListener('input', event => {
+      if (event.target.id === 'collectionSearch') {
+        collectionQuery = event.target.value;
+        renderCollectionList();
+      }
+    });
+
+    $('#exportSheet').addEventListener('change', event => {
+      const input = event.target.closest('[data-collection-input]');
+      if (input) setCollectionCount(input.dataset.collectionInput, input.value);
     });
 
     const detailSheet = $('#detailSheet');
@@ -5729,6 +6340,7 @@ ${buildFormattedDeckBodyHTML()}
     prepareThumbUrls();
     loadDeck();
     loadSavedDecks();
+    loadCollection();
     bindEvents();
     renderTargetToggle();
     renderPool({ resetScroll: true });
@@ -5778,7 +6390,12 @@ ${buildFormattedDeckBodyHTML()}
     navigateDetail,
     showConfirm,
     openSheet,
-    closeSheet
+    closeSheet,
+    printedCollection,
+    setCollectionCount,
+    deckPrintItems,
+    cardSheetStats,
+    buildCardSheetDocument
   };
 
   init();

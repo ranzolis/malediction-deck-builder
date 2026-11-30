@@ -14,6 +14,10 @@ server or internet connection.
 - Deck analytics: mana curve and type composition.
 - Export as an official-style plain list (`.txt` / copy) or a print-ready
   formatted sheet (`.html` / Print to PDF).
+- Print sheets: nine card images per A4 page at 63 × 88 mm, ready to cut.
+- Printed collection tracker: mark how many copies of each card you already have,
+  and card sheet exports only include the copies you still need to print. The
+  collection is stored locally in the browser.
 
 ## Play tab
 

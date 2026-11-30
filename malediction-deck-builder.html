@@ -3680,10 +3680,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   const RANK_ORDER = { Basic: 0, Elite: 1, Unique: 2, Legendary: 3, Relic: 4 };
   const TYPE_ORDER = { Unit: 0, Spell: 1, Attachment: 2, Seeker: 3, Legacy: 4, Terrain: 5, Relic: 6 };
-  const DEFAULT_FILTERS = { search: '', type: 'all', rank: 'all', faction: 'all', showLocked: false, sort: 'name' };
+  const DEFAULT_FILTERS = { search: '', type: 'all', rank: 'all', faction: 'all', release: 'all', showLocked: false, sort: 'name' };
   const STORAGE_KEY = 'malediction-deck-builder-v1';
   const SAVES_KEY = 'malediction-deck-builder-saves-v1';
   const COLLECTION_KEY = 'malediction-printed-collection-v1';
+
+  const RELEASES = {
+    'fury-and-dread': 'Fury and Dread',
+    'seeker-decks': 'Seeker Decks – Liena & Griza',
+    reinforcement: 'Reinforcement Packs',
+    base: 'Base Game'
+  };
+  const CARD_RELEASE_IDS = {"base":["adrenaline-rush","akhenzan-shieldmage","amblis-transposition","amulet-of-vigor","andravon","answer-the-call","anush-vah-disciple","ark-of-lamentation","armored-revenant","astarian-pathways","astaris-battlemaster","auric-evenhand","back-for-more","barter","bloodfeast-raptor","bloodfrenzy-berserker","boneclaw-raider","boots-of-celerity","brewing-fate","brutal-outburst","cabra-mauler","call-to-arms","cataclysmic-blast","chaotic-bargain","citadel-crossbowman","conclave-artillerist","conclave-scholar","consume-carcass","convoke","corpse-explosion","countess-morrida-umberland","curse-of-lethargy","cursehost-boar","dark-bindings","dead-at-arms","deadeye-archer","death-undone","deaths-call","deathshroud-mire","decree-of-valcaris","demanifest","diehard","dimension-breach","disembody","dreadhearts-presence","drown-in-oblivion","duplicate","duskwood-prowler","effigy-of-chaos","endless-rage","enforce-balance","entrap-the-mind","everkeep-reliquary","everlasting-heart","fang-of-the-damned","farsight-ambusher","feral-gauntlets","fleshripper","forced-march","fortunes-favor","gateway-guardian","gift-of-flesh","great-shield","guardians-aegis","healing-light","heartlock","heartstab-blast","helm-of-wrath","herald-of-salvation","horned-helmet","hunters-bow","hunters-sense","ingor-the-spiritbound","knight-of-astaris","liastrum-discharge","liastrum-stride","londriel-spellwarden","martyrs-vexillum","mend-the-dead","momentum-weaver","muqtovor-bodybreaker","natures-wrath","neutralizing-ward","noxious-fleshgardens","polinore-prime-archivist","price-of-devotion","primal-totem","ravenous-swarm","reapers-edge","rebounding-throw","reinforced-plate","resonant-guard","retribution","reversion","rewrite-destiny","ring-of-time","ring-of-vitality","rites-of-healing","rites-of-might","rogarth-the-breaker","runefold-gauntlet","runefold-ward","sacred-prayerbook","scoundrels-blade","scouts-boots","second-wind","seize-the-initiative","sestinar-the-silent","shadow-shroud","shatter","shield-of-andravos","shifting-winds","sigrith-andravos","soul-stitcher","soulwhisperer","spell-plunder","spellbound-bahigudjin","spellbound-devourer","spellbound-gargoyle","spelleater-mask","spirit-shaman","starcast-halls","stitched-corpse","storms-eye","tarok-beast","telekinesis","tempest-scepter","thrice-murdered","thunderous-devastation","thundersteps","trapjaw-chain","truestone-exemplar","twin-flames","twinblades-skirmisher","umberland-shade","umbral-cloak","unmake","unstoppable-rush","valcarist-priest","valorous-command","veilpiercer","vengeance-and-retribution","virtahn-battlecaster","vorendal-the-dreadheart","ward-of-valcaris","wardens-lancer","warfront-commander","will-of-the-forge","winged-sandals","writhing-pain"],"reinforcement":["athan-prime-decimator","avakran-flute","behemoth-khuyakine","champion-of-drav","choice-of-malady","crackling-trap","demand-confession","discordant-voice","expiatrine-scourge","gilded-sentries","horrific-archery","irynia-and-aratan","landshift","liastrum-accumulator","liastrum-decimation","masarin-deathsinger","mashr","murder-of-shriekers","myrkosian-magnifier","oskarite-blade","raptors-lift","salvage","siro-hand-of-law","soul-mimicry","thaumite-mercenary","triumvirate-liturgy","twisted-charity","ymirian-rage"],"seeker-decks":["arcane-mirroring","arcane-sentinel","barrow-defiler","brighthold-custodian","choice-of-brutality","deadly-bargain","dilemma-of-fate","disgraced-kinship","echo-of-sarstan","epher-the-setting-sun","goredrinker-axe","griza-lingering-wound","ihreniv","kar-mamok","liena-who-dreams","mind-harvest","nariev-master-of-the-grotesque","pact-of-demise","paxos-gorehorn","reckless-researcher","revalis-penitent","rippling-potential","rush-of-salvation","seal-of-the-nexi","sektakar-scarred-arsonist","somber-surrender","tear-of-gold","tragedy-of-greed","tragedy-of-the-wronged","trample-through","trial-of-stone","umberland-lantern","uncaged-experiment","woe-caster-shaman"],"fury-and-dread":["epitaph-librarian","body-harvest","whispers-from-the-epitaph","expropriate","tormented-head","corpseleech","preserved-atrocity","abyssal-hybrid","chimer-fleshgrafter","experiment-2-alekia","chimer-improvement","lobotomy","jonrus-mastercraft","liastrum-mindcage","anga-pummeler","anga-ravager","karaa-eyes-of-avakra","warana","ritual-of-the-bloodfruit","triumph-over-weakness","anga-kith-fangs","intemerate-charm","helena-bane-of-the-striga","break-the-striga","for-hates-sake","speak-no-evil","striga-hunter","hunters-scenthound","jonrus-collector","mad-jonru-starving-maw","malwat-cauldron","knight-of-the-takras","nartak-bluebane","guise-of-the-videre"]};
+  const RELEASE_BY_CARD_ID = Object.fromEntries(
+    Object.entries(CARD_RELEASE_IDS).flatMap(([release, ids]) => ids.map(id => [id, release]))
+  );
+  CARDS.forEach(card => {
+    const release = RELEASE_BY_CARD_ID[card.id] || 'base';
+    card.release = release;
+    card.releaseName = RELEASES[release];
+    card.searchText = `${card.searchText || ''} ${card.name} ${card.releaseName}`.trim().toLowerCase();
+  });
 
   const CARD_BY_ID = Object.fromEntries(CARDS.map(card => [card.id, card]));
   const SEEKERS = CARDS.filter(card => card.type === 'Seeker');
@@ -3863,6 +3880,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return MAIN_POOL.filter(card => {
       if (!filters.showLocked && seeker && !isFactionLegal(card, seeker)) return false;
       if (filters.rank !== 'all' && card.rank !== filters.rank) return false;
+      if (filters.release !== 'all' && card.release !== filters.release) return false;
       if (!matchesFaction(card, filters.faction)) return false;
       if (!matchesSearch(card, filters.search)) return false;
       return true;
@@ -4946,6 +4964,7 @@ ${buildFormattedDeckBodyHTML()}
     let count = 0;
     if (filters.rank !== 'all') count += 1;
     if (filters.faction !== 'all') count += 1;
+    if (filters.release !== 'all') count += 1;
     if (filters.sort !== 'name') count += 1;
     const badge = $('#filterBadge');
     badge.hidden = count === 0;
@@ -5518,6 +5537,8 @@ ${buildFormattedDeckBodyHTML()}
       conclave: FACTIONS.conclave.short
     };
     const rankOptions = [['all', 'All'], ['Basic', 'Basic'], ['Elite', 'Elite'], ['Unique', 'Unique']];
+    const releaseValues = ['all', ...Object.keys(RELEASES)];
+    const releaseLabels = { all: 'All', ...RELEASES };
     const sortOptions = [['name', 'Name A–Z'], ['cost', 'Cost'], ['rank', 'Rank'], ['type', 'Type']];
     const options = (values, labels, active, attribute) => values.map(value => `
       <button type="button" class="filter-option ${active === value ? 'active' : ''}" ${attribute}="${value}">${labels[value]}</button>`).join('');
@@ -5526,6 +5547,10 @@ ${buildFormattedDeckBodyHTML()}
       <div class="filter-section">
         <h3>Rank</h3>
         <div class="filter-options">${options(rankOptions.map(option => option[0]), Object.fromEntries(rankOptions), state.filters.rank, 'data-filter-rank')}</div>
+      </div>
+      <div class="filter-section">
+        <h3>Release</h3>
+        <div class="filter-options">${options(releaseValues, releaseLabels, state.filters.release, 'data-filter-release')}</div>
       </div>
       <div class="filter-section">
         <h3>Faction</h3>
@@ -5563,7 +5588,7 @@ ${buildFormattedDeckBodyHTML()}
     const locked = isMain && isLocked(card);
     const maxed = isMain && total >= card.limit;
     const missing = seeker ? missingFactions(card, seeker) : [];
-    const meta = `${card.type}${card.subtype ? ` · ${card.subtype}` : ''} · ${card.rank}`;
+    const meta = `${card.type}${card.subtype ? ` · ${card.subtype}` : ''} · ${card.rank}${card.releaseName ? ` · ${card.releaseName}` : ''}`;
 
     $('#detailName').textContent = card.name;
     $('#detailMeta').textContent = meta;
@@ -6258,6 +6283,13 @@ ${buildFormattedDeckBodyHTML()}
       const rank = event.target.closest('[data-filter-rank]');
       if (rank) {
         state.filters.rank = rank.dataset.filterRank;
+        renderPool({ resetScroll: true });
+        renderFilterSheet();
+        return;
+      }
+      const release = event.target.closest('[data-filter-release]');
+      if (release) {
+        state.filters.release = release.dataset.filterRelease;
         renderPool({ resetScroll: true });
         renderFilterSheet();
         return;

@@ -9,7 +9,9 @@ server or internet connection.
 
 - Seeker-led deck construction with live legality checks (main 30–50, side 0–7,
   Basic/Elite/Unique limits, matching Legacy, one Terrain).
-- Autosave, named local saved decks, search and faction/type filters.
+- Autosave, named local saved decks, search, and faction/type filters.
+- Release filter grouping the pool by official product: **Fury and Dread**,
+  **Seeker Decks – Liena & Griza**, **Reinforcement Packs**, and **Base Game**.
 - Full-screen card viewer with swipe and keyboard navigation.
 - Deck analytics: mana curve and type composition.
 - Export as an official-style plain list (`.txt` / copy) or a print-ready

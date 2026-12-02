@@ -28,10 +28,19 @@ The Play tab turns the builder into a shared table tracker. Open **Play**, creat
 game, and pair two devices directly with WebRTC:
 
 1. The host creates a table and shows an invite QR code.
-2. The opponent opens **Join**, scans the invite, and shows a reply QR code.
+2. The opponent opens **Join**, scans the invite with the live camera scanner, and
+   shows a reply QR code.
 3. The host scans the reply. The table is connected.
 4. Each player picks a saved deck (or the current build).
 5. The host starts the game. Both devices stay in sync.
+
+Pairing codes use a compact SDP format, and the text version stays collapsed behind
+**Paste a pairing code instead** unless it is needed. If the camera is unavailable,
+**Use a photo** reads a saved QR screenshot.
+
+Before creating a table, the host can turn **Show decklists** off. The setting can
+also be changed in the lobby, and hides both players' decklist buttons for that game.
+Each player starts with the starting echo printed on their Seeker card.
 
 Both players can track:
 

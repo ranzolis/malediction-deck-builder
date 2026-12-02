@@ -40,7 +40,7 @@ Pairing codes use a compact SDP format, and the text version stays collapsed beh
 
 Before creating a table, the host can turn **Show decklists** off. The setting can
 also be changed in the lobby, and hides both players' decklist buttons for that game.
-Each player starts with the starting echo printed on their Seeker card.
+Each player starts with the starting echo printed on their Seeker's Legacy card.
 
 Both players can track:
 

@@ -3778,10 +3778,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const FACTION_FULL_NAMES = Object.values(FACTIONS)
     .map(faction => faction.name.toLowerCase())
     .sort((a, b) => b.length - a.length);
+  // Starting echo is printed on the Seeker's Legacy card, not on the Seeker itself.
+  // Keep the value on the Legacy so new Legacies can carry their own starting echo.
+  const LEGACY_STARTING_ECHO = {
+    'andravon': 25,
+    'ark-of-lamentation': 20,
+    'effigy-of-chaos': 20,
+    'heartlock': 25,
+    'ihreniv': 20,
+    'liena-who-dreams': 20,
+    'runefold-gauntlet': 25,
+    'soul-stitcher': 20,
+    'storms-eye': 25,
+    'will-of-the-forge': 20,
+    'malwat-cauldron': 20,
+    'guise-of-the-videre': 20
+  };
   CARDS.forEach(card => {
     const release = RELEASE_BY_CARD_ID[card.id] || 'base';
     card.release = release;
     card.releaseName = RELEASES[release];
+    if (card.type === 'Legacy') {
+      card.startingEcho = LEGACY_STARTING_ECHO[card.id] ?? null;
+    }
     let text = String(card.searchText || '').toLowerCase();
     FACTION_FULL_NAMES.forEach(name => { text = text.split(name).join(' '); });
     text = text.replace(/\s*\+\s*/g, ' ').replace(/\s+/g, ' ').trim();
@@ -6951,8 +6970,12 @@ ${buildFormattedDeckBodyHTML()}
 
   function startingEchoForSeeker(seeker) {
     if (!seeker || seeker.type !== 'Seeker') return 10;
-    const value = Number(seeker.cost);
-    return Number.isFinite(value) && value >= 0 ? value : 10;
+    const legacy = seeker.legacyId ? M.CARD_BY_ID[seeker.legacyId] : null;
+    const printed = Number(legacy?.startingEcho);
+    if (Number.isFinite(printed) && printed > 0) return printed;
+    // Fallback for a Legacy that has not been labelled yet: infer from its factions.
+    const factions = legacy?.factions || seeker.factions || [];
+    return factions.length >= 2 ? 20 : 25;
   }
 
   function startingEchoForDeck(deck) {
@@ -6974,12 +6997,20 @@ ${buildFormattedDeckBodyHTML()}
     return profile && profile.seekerId ? profile : null;
   }
 
+  function currentBuildSeekerName(player, playerId) {
+    if (playerId === play.playerId) {
+      const seeker = M.getSeeker();
+      return seeker ? seeker.name : 'no Seeker';
+    }
+    if (player?.deck?.seekerName) return player.deck.seekerName;
+    return 'no Seeker';
+  }
+
   function deckPickerHTML(playerId) {
     const player = play.game?.players?.[playerId];
     const currentKey = player?.deck?.key || 'current';
     const options = [];
-    const currentSeeker = M.getSeeker();
-    options.push(`<option value="current" ${currentKey === 'current' ? 'selected' : ''}>Current build — ${esc(currentSeeker ? currentSeeker.name : 'no Seeker')}</option>`);
+    options.push(`<option value="current" ${currentKey === 'current' ? 'selected' : ''}>Current build — ${esc(currentBuildSeekerName(player, playerId))}</option>`);
     M.savedDecks.forEach(saved => {
       const seeker = saved.seekerId ? M.CARD_BY_ID[saved.seekerId] : null;
       options.push(`<option value="saved:${esc(saved.id)}" ${currentKey === `saved:${saved.id}` ? 'selected' : ''}>${esc(saved.name)} — ${esc(seeker ? seeker.name : 'no Seeker')}</option>`);
@@ -8012,6 +8043,9 @@ ${buildFormattedDeckBodyHTML()}
     if (playerId === play.playerId) {
       if (isHost()) {
         play.game.players[playerId].deck = deck;
+        if (play.game.status === 'lobby') {
+          play.game.players[playerId].echo = startingEchoForDeck(deck);
+        }
         addLog(`${play.game.players[playerId].name} picked ${deck.name}.`);
         applyAndSync();
       } else {
